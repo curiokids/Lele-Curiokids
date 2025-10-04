@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurioKids: Powered by Penguin AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #E8F4FD 0%, #FFF9E6 100%);
+            overflow-x: hidden;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 3px solid #B8E6FF;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2E5BBA;
+            margin-bottom: 10px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.2rem;
+            color: #5A7BA8;
+            font-weight: 600;
+        }
+
+        .penguin-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .big-button {
+            background: linear-gradient(135deg, #FFD93D 0%, #FF9F40 100%);
+            color: #2E5BBA;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 159, 64, 0.3);
+            transition: all 0.3s ease;
+            margin: 10px;
+            min-width: 200px;
+        }
+
+        .big-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 159, 64, 0.4);
+        }
+
+        .secondary-button {
+            background: linear-gradient(135deg, #B8E6FF 0%, #87CEEB 100%);
+            color: #2E5BBA;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(135, 206, 235, 0.3);
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .secondary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(135, 206, 235, 0.4);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFE4B5 100%);
+            border: 3px solid #FFD93D;
+        }
+
+        .progress-card {
+            background: linear-gradient(135deg, #E8F4FD 0%, #B8E6FF 100%);
+            border: 3px solid #87CEEB;
+        }
+
+        .game-area {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .puzzle-piece {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFD93D 0%, #FF9F40 100%);
+            border-radius: 15px;
+            margin: 10px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid #2E5BBA;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            max-width: 800px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2E5BBA;
+        }
+
+        .stat-label {
+            color: #5A7BA8;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .illustration {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, #B8E6FF 0%, #E8F4FD 100%);
+            border-radius: 15px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid #87CEEB;
+        }
+
+        .privacy-icon {
+            font-size: 3rem;
+            margin: 20px;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(46, 91, 186, 0.1);
+            color: #2E5BBA;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .big-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .card {
+                margin: 10px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Splash Screen -->
+    <div class="slide">
+        <div class="slide-number">1/8</div>
+        <div class="penguin-icon">🐧</div>
+        <div class="slide-header">
+            <h1 class="slide-title">CurioKids</h1>
+            <p class="slide-subtitle">Where Curious Minds Play</p>
+            <p style="color: #5A7BA8; margin-top: 10px; font-style: italic;">Powered by Penguin AI</p>
+        </div>
+        <button class="big-button" onclick="scrollToSlide(2)">Get Started</button>
+    </div>
+
+    <!-- Slide 2: Onboarding (Parent) -->
+    <div class="slide">
+        <div class="slide-number">2/8</div>
+        <div class="penguin-icon">🐧</div>
+        <div class="slide-header">
+            <h2 class="slide-title">Welcome, Parent!</h2>
+            <p class="slide-subtitle">Let's create a profile for your little explorer</p>
+        </div>
+        <div class="card">
+            <h3 style="color: #2E5BBA; margin-bottom: 20px;">Create Child Profile</h3>
+            <div style="text-align: left; margin: 20px 0;">
+                <p style="color: #5A7BA8; margin: 10px 0;">👶 Child's Name</p>
+                <p style="color: #5A7BA8; margin: 10px 0;">🎂 Age (3-8 years)</p>
+                <p style="color: #5A7BA8; margin: 10px 0;">📚 Learning Interests</p>
+            </div>
+            <button class="big-button" onclick="scrollToSlide(3)">Add Child</button>
+        </div>
+    </div>
+
+    <!-- Slide 3: Home (Child) -->
+    <div class="slide">
+        <div class="slide-number">3/8</div>
+        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 30px;">
+            <span style="font-size: 2rem;">🐧</span>
+            <h2 style="color: #2E5BBA; margin-left: 15px; font-size: 2rem;">Hi Emma! Ready to explore?</h2>
+        </div>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+            <div class="card story-card">
+                <h3 style="color: #2E5BBA; margin-bottom: 15px;">📖 Today's Story</h3>
+                <div class="illustration">🌟</div>
+                <p style="color: #5A7BA8; margin: 15px 0;">The Magic Snowflake Adventure</p>
+                <button class="secondary-button" onclick="scrollToSlide(4)">Read Story</button>
+            </div>
+            
+            <div class="card progress-card">
+                <h3 style="color: #2E5BBA; margin-bottom: 15px;">🎮 Play & Learn</h3>
+                <div style="font-size: 3rem; margin: 20px 0;">🧩</div>
+                <p style="color: #5A7BA8; margin: 15px 0;">Shape Sorting Challenge</p>
+                <button class="secondary-button" onclick="scrollToSlide(5)">Play Challenge</button>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <p style="color: #2E5BBA; font-weight: 600;">🏆 Penguin Rewards: 3 ⭐ Today!</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Story Reader -->
+    <div class="slide">
+        <div class="slide-number">4/8</div>
+        <div class="slide-header">
+            <h2 class="slide-title">📖 The Magic Snowflake</h2>
+        </div>
+        
+        <div class="card" style="max-width: 600px;">
+            <div class="illustration">❄️🌟</div>
+            <div style="text-align: left; font-size: 1.1rem; line-height: 1.6; color: #2E5BBA; margin: 20px 0;">
+                <p>"Once upon a time, in a land where snowflakes danced like tiny ballerinas, there lived a curious little penguin named Pip."</p>
+                <p style="margin-top: 15px;">"Pip discovered that each snowflake had a special power - they could grant one wish to anyone who caught them with kindness..."</p>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                <span style="color: #5A7BA8;">🐧 "What do you think Pip will wish for?"</span>
+                <button class="secondary-button" onclick="scrollToSlide(5)">Next Page</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Mini-Game -->
+    <div class="slide">
+        <div class="slide-number">5/8</div>
+        <div class="slide-header">
+            <h2 class="slide-title">🧩 Shape Sorting Fun!</h2>
+            <p class="slide-subtitle">Drag the shapes to match! 🐧</p>
+        </div>
+        
+        <div class="game-area">
+            <p style="color: #2E5BBA; font-weight: 600; margin-bottom: 20px;">Match the shapes to their homes:</p>
+            
+            <div style="margin: 30px 0;">
+                <div style="display: flex; justify-content: center; margin-bottom: 30px;">
+                    <div style="width: 100px; height: 100px; border: 3px dashed #2E5BBA; border-radius: 50%; margin: 0 15px; display: flex; align-items: center; justify-content: center; background: #F0F8FF;">⭕</div>
+                    <div style="width: 100px; height: 100px; border: 3px dashed #2E5BBA; margin: 0 15px; display: flex; align-items: center; justify-content: center; background: #F0F8FF;">⬜</div>
+                    <div style="width: 100px; height: 100px; border: 3px dashed #2E5BBA; margin: 0 15px; display: flex; align-items: center; justify-content: center; background: #F0F8FF; clip-path: polygon(50% 0%, 0% 100%, 100% 100%);">🔺</div>
+                </div>
+                
+                <div style="display: flex; justify-content: center;">
+                    <div class="puzzle-piece" style="border-radius: 50%;">🟡</div>
+                    <div class="puzzle-piece">🟦</div>
+                    <div class="puzzle-piece" style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%);">🟢</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px;">
+                <button class="secondary-button">Try Again</button>
+                <button class="big-button" onclick="scrollToSlide(6)">Next Level</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Parent Dashboard -->
+    <div class="slide">
+        <div class="slide-number">6/8</div>
+        <div class="slide-header">
+            <h2 class="slide-title">📊 Emma's Progress</h2>
+            <p class="slide-subtitle">Today's Learning Journey</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Stories Read</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Games Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">New Words Learned</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Minutes Active</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 style="color: #2E5BBA; margin-bottom: 15px;">🎯 Today's Achievements</h3>
+            <p style="color: #5A7BA8; margin: 10px 0;">✅ Completed shape recognition</p>
+            <p style="color: #5A7BA8; margin: 10px 0;">✅ Learned about kindness</p>
+            <p style="color: #5A7BA8; margin: 10px 0;">✅ Practiced counting to 10</p>
+            <button class="big-button" onclick="scrollToSlide(7)">Download Report</button>
+        </div>
+    </div>
+
+    <!-- Slide 7: Teacher View -->
+    <div class="slide">
+        <div class="slide-number">7/8</div>
+        <div class="slide-header">
+            <h2 class="slide-title">🍎 Teacher Dashboard</h2>
+            <p class="slide-subtitle">Classroom Overview - Pilot Program</p>
+        </div>
+        
+        <div class="card" style="max-width: 600px;">
+            <h3 style="color: #2E5BBA; margin-bottom: 20px;">📚 Mrs. Johnson's Class</h3>
+            
+            <div class="stats-grid" style="margin: 20px 0;">
+                <div class="stat-item">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Engagement Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Stories Read Today</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">342</div>
+                    <div class="stat-label">New Words Learned</div>
+                </div>
+            </div>
+            
+            <p style="color: #5A7BA8; margin: 20px 0;">🐧 "Your students are making amazing progress!"</p>
+            <button class="big-button" onclick="scrollToSlide(8)">See Students</button>
+        </div>
+    </div>
+
+    <!-- Slide 8: Privacy/Consent -->
+    <div class="slide">
+        <div class="slide-number">8/8</div>
+        <div class="privacy-icon">🛡️</div>
+        <div class="slide-header">
+            <h2 class="slide-title">Safe & Secure</h2>
+            <p class="slide-subtitle">Parents in Control</p>
+        </div>
+        
+        <div class="card" style="max-width: 500px;">
+            <div style="text-align: left; color: #2E5BBA; margin: 20px 0;">
+                <p style="margin: 15px 0;">🔒 <strong>No personal data collection</strong></p>
+                <p style="margin: 15px 0;">👨‍👩‍👧‍👦 <strong>Parent approval required</strong></p>
+                <p style="margin: 15px 0;">🎯 <strong>Age-appropriate content only</strong></p>
+                <p style="margin: 15px 0;">📱 <strong>Screen time controls</strong></p>
+                <p style="margin: 15px 0;">🐧 <strong>AI designed for kids</strong></p>
+            </div>
+            
+            <div style="background: #E8F4FD; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <p style="color: #2E5BBA; font-weight: 600; margin: 0;">COPPA & GDPR Compliant</p>
+                <p style="color: #5A7BA8; font-size: 0.9rem; margin: 5px 0 0 0;">Designed with child privacy as our top priority</p>
+            </div>
+            
+            <button class="big-button" onclick="scrollToSlide(1)">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        function scrollToSlide(slideNumber) {
+            const slides = document.querySelectorAll('.slide');
+            if (slideNumber >= 1 && slideNumber <= slides.length) {
+                slides[slideNumber - 1].scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Add some interactive hover effects for puzzle pieces
+        document.querySelectorAll('.puzzle-piece').forEach(piece => {
+            piece.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2) rotate(10deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Add click animation to all buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98933548c5934eca',t:'MTc1OTU2NTQ4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
